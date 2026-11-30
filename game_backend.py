@@ -6,9 +6,10 @@ from jose import JWTError, jwt
 from datetime import datetime, timedelta
 import psycopg2
 from psycopg2.extras import RealDictCursor
+import os
 
 # configuración de seguridad y JWT
-SECRET_KEY = "super_secreto_para_el_juego_2026" # en producción, esto va en un .env
+SECRET_KEY = os.getenv("SECRET_KEY", "super_secreto_para_el_juego_2026")
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60 # el token dura 1 hora
 
@@ -18,7 +19,7 @@ oauth2_scheme = OAuth2PasswordBearer(tokenUrl="login")
 app = FastAPI(title="Game API")
 
 # conexión a la base de datos (Neon)
-DATABASE_URL = "postgresql://neondb_owner:npg_wE4vhrzJI2ix@ep-blue-breeze-arfvv29e-pooler.c-4.us-west-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require"
+DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://neondb_owner:npg_wE4vhrzJI2ix@ep-blue-breeze-arfvv29e-pooler.c-4.us-west-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require")
 
 def get_db_connection():
     conn = psycopg2.connect(DATABASE_URL, cursor_factory=RealDictCursor)
